@@ -30,7 +30,7 @@ def get_xavier_reply(user_text, username):
     data = {"contents": [{"parts": [{"text": prompt}]}]}
     try:
         res = requests.post(url, json=data, timeout=20).json()
-        return res['candidates'][0]['content']['parts'][0]['text']
+        return res.json()['candidates'][0]['content']['parts'][0]['text']
     except Exception as e:
         print(e)
         return "Bhai mera dimag hang ho gaya, fir se tag kar 😂"
