@@ -15,7 +15,7 @@ intents.members = True
 
 bot = discord.Client(intents=intents)
 
-GEMINI_API_KEY = os.getenv("GEMINI_KEY")
+GEMINI_API_KEY = os.getenv("GEMINI_API__KEY")
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
 
 def get_xavier_reply(user_text, username):
