@@ -26,7 +26,7 @@ def get_xavier_reply(user_text, username):
     Hindi + English mix me bol. Emoji use kar.
     Gaali mat de, bas funny beizzati kar. Har baar naya roast de."""
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={GEMINI_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={GEMINI_API_KEY}"
     data = {"contents": [{"parts": [{"text": prompt}]}]}
     try:
         res = requests.post(url, json=data, timeout=20).json()
