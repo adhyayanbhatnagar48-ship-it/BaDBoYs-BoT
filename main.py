@@ -1,3 +1,10 @@
+import threading, os
+from http.server import HTTPServer, BaseHTTPRequestHandler
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200); self.end_headers(); self.wfile.write(b"Bot is alive!")
+    def log_message(self, *a): pass
+threading.Thread(target=lambda: HTTPServer(('0.0.0.0', int(os.environ.get('PORT', 10000))), H).serve_forever(), daemon=True).start()
 import discord
 import os
 import requests
@@ -8,7 +15,7 @@ intents.members = True
 
 bot = discord.Client(intents=intents)
 
-GEMINI_KEY = os.getenv("GEMINI_KEY")
+GEMINI_API_KEY = os.getenv("GEMINI_KEY")
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
 
 def get_xavier_reply(user_text, username):
