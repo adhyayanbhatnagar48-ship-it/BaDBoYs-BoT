@@ -54,10 +54,14 @@ BALL = ["Haan bilkul 😎", "Nahi bhai, sapna dekhna band kar 😂", "Pakka hoga
 # ---------- GEMINI AI ----------
 def ask_gemini(user_msg):
     try:
-        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + str(GEMINI_API_KEY)
-        prompt = "Tu BaDBoYs-BoT hai, ek desi badmash funny dost. Tera malik Adhyayan hai, wo tera boss hai. Tu Hinglish me baat karta hai, mazak me halki gaali deta hai, roast karta hai, short aur funny jawab deta hai. Boring AI mat ban. Tu full BadBoys vibe me rehta hai. Har baar naya jawab de, purana repeat mat kar. User ne bola: " + user_msg
+        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+        headers = {
+            "x-goog-api-key": GEMINI_API_KEY,
+            "Content-Type": "application/json"
+        }
+        prompt = "Tu BaDBoYs-BoT hai, ek funny Hinglish roaster hai. User ne bola: " + user_msg + " Iska short, funny, savage Hinglish me roast karke jawab de."
         payload = {"contents": [{"parts": [{"text": prompt}]}]}
-        res = requests.post(url, json=payload, timeout=20)
+        res = requests.post(url, headers=headers, json=payload, timeout=20)
         data = res.json()
         if "candidates" not in data:
             return "Gemini Error: " + str(data)
