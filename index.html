@@ -32,7 +32,7 @@ async function send(){
  chat.scrollTop=chat.scrollHeight;
  try{
   let prompt="Tu BaDBoYs-BoT hai, funny Hinglish roaster hai. User ne bola: "+txt+" Iska short funny Hinglish me jawab de.";
-  let res=await fetch("https://gen.pollinations.ai/text/"+encodeURIComponent(prompt)+"?model=openai");
+  let res=await fetch("https://gen.pollinations.ai/text/"+encodeURIComponent(prompt)+"?model=openai&key=sk_yzXtTEPhZ0Kv5PD8caJDHNbnm0nMXyiP");
   let ans=await res.text();
   document.getElementById('loading').id='';
   document.getElementById('loading')?.remove();
