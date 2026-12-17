@@ -33,7 +33,7 @@ def get_xavier_reply(user_text, username):
         return res.json()['candidates'][0]['content']['parts'][0]['text']
     except Exception as e:
         print(e)
-        return "Bhai mera dimag hang ho gaya, fir se tag kar 😂"
+        return f"Error aa gaya: {e}"
 
 @bot.event
 async def on_ready():
