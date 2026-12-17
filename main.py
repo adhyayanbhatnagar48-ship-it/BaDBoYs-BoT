@@ -31,7 +31,7 @@ def get_xavier_reply(user_text, username):
     try:
         res = requests.post(url, json=data, timeout=20)
         data = res.json()
-return str(data)
+    return str(data)
     except Exception as e:
         print(e)
         return f"Error aa gaya: {e}"
