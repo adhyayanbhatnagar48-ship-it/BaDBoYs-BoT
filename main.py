@@ -189,4 +189,5 @@ async def kick(ctx, member: discord.Member, *, reason="No reason"):
 async def ban(ctx, member: discord.Member, *, reason="No reason"):
     await member.ban(reason=reason)
     await ctx.send(f"{member.mention} ko ban kar diya 🔨")
+print("TOKEN CHECK:", len(DISCORD_TOKEN) if DISCORD_TOKEN else "TOKEN NAHI MILA")
 bot.run(DISCORD_TOKEN)
