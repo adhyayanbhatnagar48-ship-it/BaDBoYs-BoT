@@ -30,7 +30,8 @@ def get_xavier_reply(user_text, username):
     data = {"contents": [{"parts": [{"text": prompt}]}]}
     try:
         res = requests.post(url, json=data, timeout=20)
-        return res.json()['candidates'][0]['content']['parts'][0]['text']
+        data = res.json()
+return str(data)
     except Exception as e:
         print(e)
         return f"Error aa gaya: {e}"
