@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaDBoYs-BoT | Apni AI</title>
+<style>
+body{background:#0f0f0f;color:white;font-family:Arial;padding:15px}
+h1{color:#ff2d55;text-align:center}
+#chat{height:400px;overflow:auto;background:#1a1a1a;padding:10px;border-radius:10px}
+.msg{margin:8px;padding:10px;border-radius:10px;max-width:85%}
+.me{background:#ff2d55;margin-left:auto;text-align:right}
+.bot{background:#2a2a2a}
+input{width:75%;padding:12px;border-radius:20px;border:none;outline:none}
+button{padding:12px 18px;border-radius:20px;border:none;background:#ff2d55;color:white;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>😈 BaDBoYs-BoT</h1>
+<p style="text-align:center;color:#aaa">Apni AI - Bina Key, Bina Login</p>
+<div id="chat"><div class="msg bot">Abe aa gaya tu? Bol kya puchhna hai? 😂</div></div>
+<br>
+<input id="inp" placeholder="Kuch bhi likh...">
+<button onclick="send()">Bhej</button>
+<script>
+async function send(){
+ let inp=document.getElementById('inp');
+ let txt=inp.value; if(!txt) return;
+ let chat=document.getElementById('chat');
+ chat.innerHTML+=`<div class="msg me">${txt}</div>`;
+ inp.value='';
+ chat.innerHTML+=`<div class="msg bot" id="loading">Soch raha hu... 🤔</div>`;
+ chat.scrollTop=chat.scrollHeight;
+ try{
+  let prompt="Tu BaDBoYs-BoT hai, funny Hinglish roaster hai. User ne bola: "+txt+" Iska short funny Hinglish me jawab de.";
+  let res=await fetch("https://gen.pollinations.ai/text/"+encodeURIComponent(prompt)+"?model=openai");
+  let ans=await res.text();
+  document.getElementById('loading').id='';
+  document.getElementById('loading')?.remove();
+  chat.innerHTML+=`<div class="msg bot">${ans}</div>`;
+ }catch(e){
+  chat.innerHTML+=`<div class="msg bot">Abe net slow hai, fir se bhej 😂</div>`;
+ }
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+  </html>
