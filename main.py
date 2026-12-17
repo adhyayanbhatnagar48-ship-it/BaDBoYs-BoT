@@ -2,6 +2,7 @@ import discord
 import os
 import requests
 import random
+import urllib.parse
 from flask import Flask
 from threading import Thread
 from discord.ext import commands
@@ -54,20 +55,25 @@ BALL = ["Haan bilkul 😎", "Nahi bhai, sapna dekhna band kar 😂", "Pakka hoga
 # ---------- GEMINI AI ----------
 def ask_gemini(user_msg):
     try:
-        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
-        headers = {
-            "x-goog-api-key": GEMINI_API_KEY,
-            "Content-Type": "application/json"
-        }
-        prompt = "Tu BaDBoYs-BoT hai, ek funny Hinglish roaster hai. User ne bola: " + user_msg + " Iska short, funny, savage Hinglish me roast karke jawab de."
+        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+        headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
+        prompt = "Tu BaDBoYs-BoT hai, funny Hinglish roaster hai. User ne bola: " + user_msg + " Iska short funny Hinglish me jawab de."
         payload = {"contents": [{"parts": [{"text": prompt}]}]}
         res = requests.post(url, headers=headers, json=payload, timeout=20)
         data = res.json()
-        if "candidates" not in data:
-            return "Gemini Error: " + str(data)
-        return data["candidates"][0]["content"]["parts"][0]["text"]
+        if "candidates" in data:
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+        print("Gemini Error:", data)
     except Exception as e:
-        return "Error aa gaya: " + str(e)
+        print("Gemini Exception:", e)
+    try:
+        url2 = "https://text.pollinations.ai/" + urllib.parse.quote("Tu funny Hinglish roaster hai. User: " + user_msg)
+        res2 = requests.get(url2, timeout=20)
+        if res2.status_code == 200 and len(res2.text) > 5:
+            return res2.text
+    except:
+        pass
+    return "Abe thoda ruk ja, AI soch raha hai, fir se tag kar 😂"
 
 # ---------- EVENTS ----------
 @bot.event
