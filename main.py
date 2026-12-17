@@ -29,7 +29,7 @@ def get_xavier_reply(user_text, username):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={GEMINI_API_KEY}"
     data = {"contents": [{"parts": [{"text": prompt}]}]}
     try:
-        res = requests.post(url, json=data, timeout=20).json()
+        res = requests.post(url, json=data, timeout=20)
         return res.json()['candidates'][0]['content']['parts'][0]['text']
     except Exception as e:
         print(e)
